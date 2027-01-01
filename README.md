@@ -2,17 +2,17 @@
 
 # Jayden Hill
 
-**Platform Engineering | Cloud Infrastructure Engineer | Terraform | Kubernetes | Cloud Security | Infrastructure as Code | Azure**
+**DevOps Engineer | Platform Engineering | Kubernetes & GitOps | Terraform | CI/CD | Azure | Cloud Security**
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jayden-hill-08ba02329/)
-[![Portfolio](https://img.shields.io/badge/Portfolio-222222?style=for-the-badge&logo=githubpages&logoColor=white)](https://jaydendh.github.io)
+[![Portfolio](https://img.shields.io/badge/3D%20Portfolio-222222?style=for-the-badge&logo=threedotjs&logoColor=white)](https://portfolio.crimsonbadger.org)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:jayden.d.h04@gmail.com)
 
 ---
 
 B.S. Cybersecurity & Information Assurance | 10x Industry Certified | Azure Cloud Security | M.S. Software Engineering (DevOps) — In Progress
 
-Building and securing cloud platforms with Terraform across Azure. Focused on reusable IaC modules, IAM least-privilege, secrets management, and compliance-aligned architecture. Running a bare-metal k3s Kubernetes cluster at home, deployed through GitOps with Argo CD.
+I build infrastructure that deploys from Git: Terraform pipelines on Azure that sign in without stored cloud keys, and a bare-metal Kubernetes cluster at home that Argo CD keeps in step with its repository. Focused on automation, least-privilege access, secrets management, and monitoring.
 
 </div>
 
@@ -37,29 +37,36 @@ Building and securing cloud platforms with Terraform across Azure. Focused on re
 
 ---
 
-## Cloud Security Projects
+## Featured DevOps Projects
 
 | Project | Description | Tech |
 |---------|-------------|------|
-| [Azure Cloud Security Baseline](https://github.com/jaydendh/Azure-Cloud-Security-Baseline) | CIS Azure Foundations policy-as-code, Key Vault reachable only over a Private Endpoint, a least-privilege custom RBAC role, and Defender for Cloud posture tracking | Terraform, Key Vault, Private Endpoint, Azure Policy, Defender for Cloud, KQL |
-| [Azure VM Security Hardening](https://github.com/jaydendh/Security-Hardening-Linux-IaC) | CIS Level 1 hardening of Ubuntu and Windows Server VMs on first boot, with every control verified, a drift test, and least-privilege users | Terraform, CIS Benchmark, auditd, PAM, UFW, AuditPol |
-| [Azure Uptime Monitor](https://github.com/jaydendh/Uptime-Monitor) | Azure Function checks a site every 5 minutes for availability, latency, and content, with email and SMS alerts on failure | Terraform, Azure Functions, Python, App Insights, Azure Monitor |
+| [GitOps Homelab](https://github.com/jaydendh/Homelab) | Bare-metal 3-node Kubernetes platform where a `git push` is the deployment: Argo CD finds every app folder, applies it, and reverts manual changes. Runs behind its own firewall, with metrics, alerts, and HTTPS | k3s, Argo CD, Helm, Traefik, Prometheus, Grafana, Proxmox, OPNsense |
+| [Kubernetes MCP Server](https://github.com/jaydendh/k3s-mcp) | Python service that lets an AI assistant troubleshoot my cluster through 8 read-only tools. Runs as a non-root container with a least-privilege ServiceAccount, and has tests | Python, FastAPI, Docker, GHCR, Kubernetes RBAC, Argo CD |
+| [Azure Cloud Security Baseline](https://github.com/jaydendh/Azure-Cloud-Security-Baseline) | CIS Azure Foundations policy-as-code, Key Vault reachable only over a Private Endpoint, and a least-privilege custom RBAC role. Terraform plans on pull requests and applies on merge | Terraform, GitHub Actions, OIDC, Key Vault, Azure Policy, Defender for Cloud, KQL |
+| [Azure Uptime Monitor](https://github.com/jaydendh/Uptime-Monitor) | Serverless check of a site every 5 minutes for availability, latency, and content, with email and SMS alerts on failure. Same plan-and-apply pipeline | Terraform, GitHub Actions, OIDC, Azure Functions, Python, App Insights |
+| [Azure VM Security Hardening](https://github.com/jaydendh/Security-Hardening-Linux-IaC) | CIS Level 1 hardening of Ubuntu and Windows Server VMs on first boot, with every control verified, a drift test, and least-privilege users. Same plan-and-apply pipeline | Terraform, GitHub Actions, OIDC, CIS Benchmark, auditd, PAM, UFW |
+| [Azure Automated Backup](https://github.com/jaydendh/Automated-Backup) | Geo-redundant backups with versioning and lifecycle tiers, an alert when no backup arrives for 24 hours, and a daily confirmation email | Terraform, Blob Storage, Logic Apps, Azure Monitor, Log Analytics |
+| [3D Portfolio](https://portfolio.crimsonbadger.org) | Live site: a 3D studio you walk through in the browser, with these projects, an animated map of my homelab, and my own music. Every push to `main` deploys it | JavaScript, Three.js, Blender, Web Audio, Vercel |
 
-All three are deployed through GitHub Actions using OIDC federated credentials, with no long-lived secrets stored in GitHub.
+The Baseline, Uptime Monitor, and VM Hardening pipelines sign in to Azure with OIDC federated credentials, so no long-lived cloud secrets are stored in GitHub.
 
 ---
 
 ## Home Lab Projects
 
-Everything below runs on my [Homelab](https://github.com/jaydendh/Homelab): bare metal behind an OPNsense firewall, a Proxmox hypervisor, and a 3-node k3s cluster deployed through GitOps with Argo CD.
+Everything below runs on my [Homelab](https://github.com/jaydendh/Homelab): bare metal behind an OPNsense firewall, a Proxmox hypervisor, a 3-node k3s cluster deployed through GitOps with Argo CD, and a Netcup VPS outside the house.
 
 | Project | Description | Tech |
 |---------|-------------|------|
-| [TrueNAS](https://github.com/jaydendh/Homelab/blob/main/proxmox/truenas/README.md) | ZFS storage VM sharing data over NFS and SMB to Jellyfin, desktops, and the cluster | TrueNAS, ZFS, NFS, SMB |
-| [Jellyfin](https://github.com/jaydendh/Homelab/blob/main/proxmox/jellyfin/README.md) | Self-hosted media server in an LXC container with GPU (NVENC) transcoding | Jellyfin, LXC, NVIDIA NVENC |
 | [Argo CD](https://github.com/jaydendh/Homelab/blob/main/kubernetes/argocd/README.md) | GitOps controller installed with Helm; a `git push` to the repo deploys changes to the cluster | Argo CD, Helm, Traefik, k3s |
 | [Monitoring](https://github.com/jaydendh/Homelab/blob/main/kubernetes/monitoring/README.md) | Cluster metrics, dashboards, and alert rules from the kube-prometheus-stack chart | Prometheus, Grafana, Alertmanager, Helm |
+| [Security Hub](https://github.com/jaydendh/Homelab/blob/main/kubernetes/apps/security/README.md) | Scans images and machines for known holes, watches for trouble, and has local AI agents explain what to fix first | Python, Trivy, Kubernetes, Ollama, Argo CD |
+| [Lab HTTPS](https://github.com/jaydendh/Homelab/blob/main/kubernetes/apps/https/README.md) | Wildcard Let's Encrypt certificate requested, renewed, and served to every app automatically | cert-manager, Traefik, Cloudflare DNS |
+| [Homepage](https://github.com/jaydendh/Homelab/blob/main/kubernetes/apps/homepage/README.md) | Status page I wrote for the whole lab: alerts, services, and load of the cluster, Proxmox, and the VPS | Python, JavaScript, Prometheus, Kubernetes |
 | [Uptime Kuma](https://github.com/jaydendh/Homelab/blob/main/kubernetes/apps/uptime-kuma/README.md) | Uptime monitor deployed from hand-written manifests, reached by hostname through Traefik, synced by Argo CD | Kubernetes, Traefik, Argo CD |
+| [TrueNAS](https://github.com/jaydendh/Homelab/blob/main/proxmox/truenas/README.md) | ZFS storage VM sharing data over NFS and SMB to Jellyfin, desktops, and the cluster | TrueNAS, ZFS, NFS, SMB |
+| [Jellyfin](https://github.com/jaydendh/Homelab/blob/main/proxmox/jellyfin/README.md) | Self-hosted media server in an LXC container with GPU (NVENC) transcoding | Jellyfin, LXC, NVIDIA NVENC |
 
 ---
 
